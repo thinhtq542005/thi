@@ -583,7 +583,7 @@ kbd {
 /* Quick Shortcuts Row */
 .quick-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 14px;
   margin-bottom: 28px;
 }
@@ -1770,6 +1770,187 @@ kbd {
   .hero-quick-actions .hero-btn { flex: 1 1 40%; }
 }
 
+/* ==========================================================================
+   Study Guide View (Kiến thức trọng tâm HUCE)
+   ========================================================================== */
+.guide-hero {
+  background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+}
+.guide-hero h1 {
+  margin: 0 0 6px;
+  font-size: 1.38rem;
+  line-height: 1.3;
+}
+.guide-hero p {
+  margin: 0 0 14px;
+  opacity: 0.94;
+  font-size: 0.93rem;
+}
+.guide-ratio-bar {
+  display: flex;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+  margin-bottom: 10px;
+}
+.guide-ratio-cs { width: 76%; background: #fde047; }
+.guide-ratio-rv { width: 24%; background: #34d399; }
+.guide-ratio-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.guide-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.guide-tab {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.guide-tab:hover { border-color: var(--primary); color: var(--text); }
+.guide-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.guide-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 12px;
+  font-size: 1.12rem;
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+}
+.guide-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.guide-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.guide-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+.guide-pill {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  white-space: nowrap;
+}
+.guide-pill.rv {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.guide-pill.trap {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.guide-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.89rem;
+  color: var(--text);
+}
+.guide-list li { margin-bottom: 7px; }
+.guide-list li:last-child { margin-bottom: 0; }
+.guide-card code, .guide-trap-item code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
+  word-break: break-word;
+}
+.guide-traps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+.guide-trap-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--danger-border);
+  border-left: 4px solid var(--danger);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+.guide-trap-item.compile {
+  border-color: var(--warning-border);
+  border-left-color: var(--warning);
+}
+.guide-trap-item strong { display: block; margin-bottom: 4px; }
+.guide-quick-launch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.guide-launch-btn {
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.guide-launch-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+@media (max-width: 768px) {
+  .guide-hero { padding: 18px 16px; }
+  .guide-hero h1 { font-size: 1.18rem; }
+  .guide-grid, .guide-traps { grid-template-columns: minmax(0, 1fr); }
+  .mobile-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .mobile-nav .nav-link { white-space: nowrap; flex: 0 0 auto; }
+}
+
 </style>
 </head>
 <body>
@@ -1789,6 +1970,10 @@ kbd {
           <button class="nav-link active" data-view="home" type="button">
             <span class="nav-ico" aria-hidden="true">🏠</span>
             <span>Trang chủ</span>
+          </button>
+          <button class="nav-link" data-view="guide" type="button">
+            <span class="nav-ico" aria-hidden="true">📖</span>
+            <span>Trọng tâm</span>
           </button>
           <button class="nav-link" data-view="mistakes" type="button">
             <span class="nav-ico" aria-hidden="true">🎯</span>
@@ -1819,7 +2004,8 @@ kbd {
 
       <!-- Mobile Bottom-like Sub Nav inside header for small screens -->
       <nav class="mobile-nav" id="mobile-nav" aria-label="Điều hướng di động">
-        <button class="nav-link active" data-view="home" type="button">🏠 Trang chủ</button>
+        <button class="nav-link active" data-view="home" type="button">🏠 Đề thi</button>
+        <button class="nav-link" data-view="guide" type="button">📖 Trọng tâm</button>
         <button class="nav-link" data-view="mistakes" type="button">🎯 Câu sai <span class="nav-badge hidden" id="mob-mistakes-badge">0</span></button>
         <button class="nav-link" data-view="history" type="button">📊 Lịch sử</button>
         <button class="nav-link" data-view="create" type="button">📥 Import</button>
@@ -22764,7 +22950,12 @@ window.QUIZ_BANKS = [
       }
     }
 
-    state.builtInBanks = Array.from(builtInMap.values()).sort((a, b) => a.title.localeCompare(b.title, 'vi'));
+    state.builtInBanks = Array.from(builtInMap.values()).sort(function (a, b) {
+      const aHuce = a.tags.indexOf('50-cau') !== -1 ? 0 : 1;
+      const bHuce = b.tags.indexOf('50-cau') !== -1 ? 0 : 1;
+      if (aHuce !== bHuce) return aHuce - bHuce;
+      return a.title.localeCompare(b.title, 'vi');
+    });
     state.customBanks = Storage.getCustomBanks().map(function (raw) {
       return normalizeDeck(raw, true);
     });
@@ -22833,6 +23024,7 @@ window.QUIZ_BANKS = [
     const main = document.getElementById('app-main');
     if (!main) return;
     if (state.view === 'home') renderHomeView(main);
+    else if (state.view === 'guide') renderGuideView(main);
     else if (state.view === 'quiz') renderQuizView(main);
     else if (state.view === 'result') renderResultView(main);
     else if (state.view === 'mistakes') renderMistakesView(main);
@@ -22905,11 +23097,15 @@ window.QUIZ_BANKS = [
           return '<span class="badge badge-' + k + '">' + CATEGORY_META[k].label + ': ' + cats[k] + '</span>';
         }).join('');
 
+        const isHuceForm = d.tags.indexOf('50-cau') !== -1;
         return (
           '<article class="deck-card">' +
             '<div class="deck-card-top">' +
               '<span class="deck-subject">' + escapeHtml(d.subject) + (d.isCustom ? ' • Đã import' : '') + '</span>' +
-              '<span class="badge badge-neutral">' + d.questions.length + ' câu</span>' +
+              '<span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+                (isHuceForm ? '<span class="guide-pill rv">★ Chuẩn form HUCE</span>' : '') +
+                '<span class="badge badge-neutral">' + d.questions.length + ' câu</span>' +
+              '</span>' +
             '</div>' +
             '<h3>' + escapeHtml(d.title) + '</h3>' +
             '<p class="deck-desc">' + escapeHtml(d.description || 'Bộ câu hỏi ôn tập trắc nghiệm.') + '</p>' +
@@ -22949,6 +23145,13 @@ window.QUIZ_BANKS = [
 
       '<!-- Quick Actions -->' +
       '<section class="quick-cards">' +
+        '<button type="button" class="quick-card" id="quick-guide">' +
+          '<div class="quick-ico">📖</div>' +
+          '<div>' +
+            '<h3>Kiến thức trọng tâm HUCE</h3>' +
+            '<p>Tủ 38 câu C# + 12 câu Revit API (Mã 9312 &amp; 2911)</p>' +
+          '</div>' +
+        '</button>' +
         '<button type="button" class="quick-card" id="quick-mistakes">' +
           '<div class="quick-ico">🎯</div>' +
           '<div>' +
@@ -23004,6 +23207,8 @@ window.QUIZ_BANKS = [
       });
     });
 
+    const qGuide = document.getElementById('quick-guide');
+    if (qGuide) qGuide.addEventListener('click', function () { navigateTo('guide'); });
     const qMistakes = document.getElementById('quick-mistakes');
     if (qMistakes) qMistakes.addEventListener('click', function () { navigateTo('mistakes'); });
     const qHistory = document.getElementById('quick-history');
@@ -23030,6 +23235,208 @@ window.QUIZ_BANKS = [
         renderHomeView(main);
       });
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     STUDY GUIDE VIEW (Kiến thức trọng tâm HUCE — Mã đề 9312 & 2911)
+     ------------------------------------------------------------------------ */
+  function renderGuideView(main) {
+    const activeTab = state.guideTab || 'all';
+    const showCs = activeTab === 'all' || activeTab === 'csharp';
+    const showRv = activeTab === 'all' || activeTab === 'revit';
+    const showTraps = activeTab === 'all' || activeTab === 'traps';
+
+    const csharpCards =
+      '<div class="guide-section-title">' +
+        '<span>💻 Phần I — Top 5 mảng C# dính nhiều nhất</span>' +
+        '<span class="guide-pill">38 câu / đề (76% = 7,6 điểm)</span>' +
+      '</div>' +
+      '<div class="guide-grid">' +
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>1. OOP: Kế thừa, Đa hình, Constructor &amp; Ép kiểu</h3><span class="guide-pill">10–11 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li><strong>virtual / override vs new:</strong> Có <code>virtual</code>/<code>override</code> gọi theo đối tượng thực tế (<code>new Student()</code>); dùng <code>new</code> gọi theo kiểu khai báo biến (<code>Person p</code>); viết <code>override</code> khi lớp cha thiếu <code>virtual</code> → <strong>lỗi biên dịch</strong>.</li>' +
+            '<li><strong>Constructor:</strong> Không có kiểu trả về (kể cả <code>void</code>). Lớp cha chạy trước lớp con (<code>: base(...)</code>); <code>: this(...)</code> gọi constructor cùng lớp. Đã viết constructor có tham số → mất constructor mặc định <code>new Person()</code>.</li>' +
+            '<li><strong>Đóng gói &amp; phạm vi:</strong> <code>private</code> chặn cả bên ngoài lẫn lớp con; <code>protected</code> cho phép lớp con dùng. Bẫy che biến <code>name = name</code> (thiếu <code>this.</code>) và Property có <code>if (value &gt; 0)</code>.</li>' +
+            '<li><strong>Ép kiểu &amp; as / is:</strong> <code>Person p = new Student();</code> không gọi được <code>p.StudentID</code> (lỗi biên dịch). Ép sai <code>(Student)p</code> văng <code>InvalidCastException</code>; còn <code>p as Student</code> trả về <code>null</code>.</li>' +
+            '<li><strong>Tham chiếu &amp; static:</strong> <code>c3 = c2</code> chỉ sao chép tham chiếu (cùng trỏ 1 object, không gọi constructor nên không tăng <code>static Dem</code>). Duyệt <code>List&lt;Column&gt;</code> / <code>List&lt;SinhVien&gt;</code> tính tổng, tìm max, lọc điều kiện.</li>' +
+          '</ul>' +
+        '</article>' +
+
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>2. Mảng 1D, Ma trận 2D &amp; List&lt;T&gt;</h3><span class="guide-pill">8 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li><strong>Ma trận 2D (2–3 câu/đề):</strong> Đường chéo chính (<code>j &lt; i</code> dưới, <code>j &gt; i</code> trên), chuyển vị <code>B[j,i] = A[i,j]</code>, duỗi theo cột. Phân biệt <code>GetLength(0)</code> (số hàng), <code>GetLength(1)</code> (số cột), <code>Length</code> (tổng phần tử).</li>' +
+            '<li><strong>Tham chiếu mảng:</strong> <code>b = a; b[0] = 100;</code> sửa luôn <code>a[0]</code>, nhưng <code>a = new int[]{...}</code> tách sang mảng mới. Truyền mảng vào hàm sửa trực tiếp mảng gốc.</li>' +
+            '<li><strong>List&lt;T&gt;:</strong> Trace thành thạo <code>Add</code>, <code>Remove</code>, <code>RemoveAt</code>, <code>Insert</code>, <code>Count</code>, <code>IndexOf</code>.</li>' +
+            '<li><strong>Thuật toán &amp; bẫy:</strong> Sắp xếp (bẫy thiếu biến tạm làm ghi đè), tìm max + chỉ số <code>vt</code> (từ 0), vòng <code>i &lt;= a.Length</code> gây <code>IndexOutOfRangeException</code>, mặc định mảng (<code>int</code>=0, <code>string</code>=<code>null</code>).</li>' +
+          '</ul>' +
+        '</article>' +
+
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>3. Rẽ nhánh &amp; Vòng lặp</h3><span class="guide-pill">6–7 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li><strong>switch-case:</strong> Gộp nhiều nhãn <code>case</code> trống liên tiếp là <strong>hợp lệ</strong>; nhánh <code>case</code> đã có lệnh mà thiếu <code>break</code> → <strong>lỗi biên dịch</strong>.</li>' +
+            '<li><strong>Vòng lặp:</strong> <code>for</code> bước nhảy <code>+=3</code> / <code>-=4</code>, <code>while</code> kết hợp <code>continue</code> &amp; <code>break</code>, vòng lặp lồng tam giác (<code>j &lt;= i</code> hoặc <code>j = i</code>), tách chữ số <code>n % 10; n /= 10</code>.</li>' +
+            '<li><strong>Bẫy if không ngoặc nhọn {}:</strong> <code>if (a &gt; b)</code> không có <code>{}</code> chỉ chi phối đúng 1 lệnh ngay sau nó (hoặc gặp dấu <code>;</code> thừa là kết thúc luôn).</li>' +
+          '</ul>' +
+        '</article>' +
+
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>4. Toán tử, Chia nguyên &amp; Chuỗi</h3><span class="guide-pill">6–7 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li><strong>Tăng/giảm kết hợp (dính 100%):</strong> <code>--i + i--</code>, <code>x++ + ++x</code> — tính tuần tự từ trái sang phải, phân biệt tiền tố (tăng trước lấy sau) vs hậu tố (lấy trước tăng sau).</li>' +
+            '<li><strong>Chia nguyên &amp; dư:</strong> <code>7 / 2 = 3</code> (int), <code>(double)7 / 2 = 3.5</code>, <code>17 % 5 = 2</code>.</li>' +
+            '<li><strong>Chuỗi &amp; ép kiểu:</strong> <code>"Tong: " + 2 + 3</code> → <code>"Tong: 23"</code> (khác <code>2 + 3 + " la tong"</code> → <code>"5 la tong"</code>). Nhớ <code>StringBuilder</code>, <code>IndexOf</code>, <code>Substring</code>, mã ASCII <code>\'A\' = 65</code>, short-circuit <code>&amp;&amp;</code>/<code>||</code>, và <code>Convert.ToInt32("12.5")</code> → <code>FormatException</code>.</li>' +
+          '</ul>' +
+        '</article>' +
+
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>5. Hàm (ref / static) &amp; WinForms</h3><span class="guide-pill">6–7 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li><strong>Tham trị vs ref (2–3 câu/đề):</strong> Truyền thường không đổi biến ngoài <code>Main</code>. Tham số <code>ref</code> phải ghi chữ <code>ref</code> ở <strong>cả khai báo lẫn lúc gọi</strong> (thiếu → lỗi biên dịch).</li>' +
+            '<li><strong>static vs non-static:</strong> Trong <code>static Main</code> hoặc gọi qua tên lớp (<code>HinhTron.ChuVi()</code>) không gọi trực tiếp được hàm non-static → <strong>lỗi biên dịch</strong>.</li>' +
+            '<li><strong>Overloading &amp; Delegate:</strong> Nạp chồng phân biệt bằng số lượng/kiểu tham số; Delegate trỏ &amp; đổi hàm gọi.</li>' +
+            '<li><strong>WinForms (chắc chắn 1 câu/đề):</strong> 4 cách truyền dữ liệu Form1 → Form2: <strong>Property</strong>, <strong>Constructor</strong> (nhớ <code>: this()</code> gọi <code>InitializeComponent()</code> trước!), <strong>biến static</strong>, <strong>Delegate</strong>.</li>' +
+          '</ul>' +
+        '</article>' +
+      '</div>';
+
+    const revitCards =
+      '<div class="guide-section-title">' +
+        '<span>🏗️ Phần II — Top 6 mảng Revit API Bài 0–4 (tủ lặp lại cực cao)</span>' +
+        '<span class="guide-pill rv">12 câu / đề (24% = 2,4 điểm · Không ra Bài 5)</span>' +
+      '</div>' +
+      '<div class="guide-grid">' +
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>1. Setup, Interface &amp; Transaction</h3><span class="guide-pill rv">2 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li>Lệnh Add-in implement <code>IExternalCommand</code>, gắn <code>[Transaction(TransactionMode.Manual)]</code>.</li>' +
+            '<li><strong>Chỉ đọc dữ liệu:</strong> không cần mở Transaction. <strong>Mọi thao tác sửa/xóa</strong> (<code>doc.Delete</code>, <code>MoveElement</code>, <code>para.Set</code>, <code>NewSlab</code>) bắt buộc nằm giữa <code>trans.Start()</code> và <code>trans.Commit()</code>.</li>' +
+            '<li><code>RevitAPI.dll</code> &amp; <code>RevitAPIUI.dll</code> luôn đặt <code>Copy Local = False</code> (Revit đã nạp sẵn).</li>' +
+          '</ul>' +
+        '</article>' +
+
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>2. Selection (Chọn đối tượng / điểm / mặt)</h3><span class="guide-pill rv">2 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li><code>uidoc = commandData.Application.ActiveUIDocument; doc = uidoc.Document;</code></li>' +
+            '<li><code>GetElementIds()</code>: lấy ID các đối tượng đang chọn sẵn (trả về tập rỗng nếu chưa chọn gì).</li>' +
+            '<li><code>SetElementIds(list)</code>: gán lại vùng chọn sau khi lọc (ví dụ chỉ giữ lại <code>if (e is Wall)</code>).</li>' +
+            '<li><code>PickObjects(ObjectType.Edge / Face)</code> trả về <code>IList&lt;Reference&gt;</code>; <code>PickPoint()</code> trả về tọa độ <code>XYZ</code>.</li>' +
+          '</ul>' +
+        '</article>' +
+
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>3. FilteredElementCollector &amp; Bộ lọc</h3><span class="guide-pill rv">2 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li><code>.OfClass(typeof(FamilyInstance)).OfCategory(BuiltInCategory.OST_StructuralColumns)</code> → lấy tất cả cột kết cấu (instance) trong toàn mô hình.</li>' +
+            '<li><code>ElementCategoryFilter</code> lấy <strong>cả Instance lẫn ElementType</strong> (FamilySymbol/WallType).</li>' +
+            '<li><strong>Bẫy kinh điển:</strong> Nếu bỏ <code>.WhereElementIsNotElementType()</code>, danh sách lẫn <code>FamilySymbol</code> → <code>elem as FamilyInstance</code> thành <code>null</code> → truy cập <code>fi.Symbol</code> văng <strong><code>NullReferenceException</code></strong>!</li>' +
+          '</ul>' +
+        '</article>' +
+
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>4. Đơn vị nội bộ feet &amp; UnitUtils</h3><span class="guide-pill rv">2 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li>Mọi tọa độ/vector <code>XYZ</code>, <code>MoveElement</code>, <code>para.AsDouble()</code> trong Revit API đều dùng <strong>feet</strong>.</li>' +
+            '<li><strong>Công thức nhớ nhanh:</strong> <code>1 ft = 304.8 mm</code> (VD: <code>1.5 ft = 457.2 mm</code>; <code>600 mm ≈ 1.9685 ft</code>; <code>3048 mm = 10 ft</code>).</li>' +
+            '<li><code>UnitUtils.Convert(val, DUT_DECIMAL_FEET, DUT_MILLIMETERS)</code> — đổi khác thứ nguyên (chiều dài ↔ thể tích) văng <code>ArgumentsInconsistentException</code>.</li>' +
+          '</ul>' +
+        '</article>' +
+
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>5. Parameters &amp; StorageType</h3><span class="guide-pill rv">2–3 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li><strong>Type Parameter</strong> ≈ <code>static</code> (dùng chung cùng Type, phải lấy qua <code>doc.GetElement(e.GetTypeId()) as ElementType</code> rồi <code>LookupParameter</code>).</li>' +
+            '<li><strong>Shared Parameter:</strong> <code>NewInstanceBinding</code> + <code>doc.ParameterBindings.Insert(def, bind, PG_TEXT)</code> gắn tham số riêng cho từng phần tử.</li>' +
+            '<li><strong>Đọc theo StorageType:</strong> <code>String</code> → <code>AsString()</code>; <code>Double</code> → <code>AsDouble()</code> (feet) / <code>AsValueString()</code> (mm hiển thị); <code>Integer</code> + <code>YesNo</code> (<code>0</code>=False, khác <code>0</code>=True); <code>ElementId</code> (<code>IntegerValue == -1</code> là không hợp lệ).</li>' +
+          '</ul>' +
+        '</article>' +
+
+        '<article class="guide-card">' +
+          '<div class="guide-card-head"><h3>6. Location, Cây kế thừa &amp; Sửa/Xóa/Tạo</h3><span class="guide-pill rv">2 câu/đề</span></div>' +
+          '<ul class="guide-list">' +
+            '<li><strong>Location:</strong> Cột thẳng đứng, Cửa đi, Cửa sổ → <code>LocationPoint</code>; Tường (<code>Wall</code>), Dầm (<code>Beam</code>) → <code>LocationCurve</code>.</li>' +
+            '<li><strong>Cây kế thừa:</strong> <code>Wall</code> và <code>Floor</code> thuộc <code>HostObject</code> (<strong>không phải</strong> <code>FamilyInstance</code> nên <code>wall as FamilyInstance == null</code>). Cột, Dầm, Cửa là <code>FamilyInstance</code>.</li>' +
+            '<li><code>doc.Delete(id)</code> xóa luôn đối tượng phụ thuộc (1 tường có 2 cửa → trả về ≥ 3 ID).</li>' +
+            '<li><code>doc.Create.NewSlab(curveArray, ...)</code> yêu cầu <code>CurveArray</code> khép kín: <code>p1→p2→p3→p4→p1</code>.</li>' +
+          '</ul>' +
+        '</article>' +
+      '</div>';
+
+    const trapsSection =
+      '<div class="guide-section-title">' +
+        '<span>⚠️ Tổng hợp bẫy lỗi Biên dịch &amp; Runtime hay ra nhất</span>' +
+        '<span class="guide-pill trap">Thuộc lòng để tránh mất điểm oan</span>' +
+      '</div>' +
+      '<div class="guide-traps">' +
+        '<div class="guide-trap-item compile"><strong>🟡 Lỗi biên dịch (Compile Error)</strong>' +
+          '• <code>override</code> mà lớp cha thiếu <code>virtual</code>.<br>' +
+          '• <code>case</code> đã có lệnh nhưng thiếu <code>break</code>.<br>' +
+          '• Gọi hàm <code>ref</code> thiếu từ khóa <code>ref</code> hoặc truyền hằng số.<br>' +
+          '• <code>static Main</code> gọi hàm non-static hoặc <code>TenLop.HamNonStatic()</code>.<br>' +
+          '• Truy cập trường <code>private</code> từ ngoài hoặc lớp con.<br>' +
+          '• Gọi <code>new Lop()</code> khi lớp đã có constructor có tham số.<br>' +
+          '• Biến lớp cha gọi thành viên riêng của lớp con (<code>p.StudentID</code>).' +
+        '</div>' +
+        '<div class="guide-trap-item"><strong>🔴 Lỗi khi chạy (Runtime Exception)</strong>' +
+          '• <code>IndexOutOfRangeException</code>: vòng lặp viết <code>i &lt;= a.Length</code> hoặc truy cập <code>a[a.Length]</code>.<br>' +
+          '• <code>InvalidCastException</code>: ép trực tiếp <code>(Student)p</code> khi <code>p = new Person()</code>.<br>' +
+          '• <code>FormatException</code>: <code>Convert.ToInt32("12.5")</code> hoặc <code>int.Parse("20a")</code>.<br>' +
+          '• <code>NullReferenceException</code>: bỏ <code>WhereElementIsNotElementType()</code> rồi gọi <code>fi.Symbol</code>.<br>' +
+          '• Sửa/xóa mô hình Revit (<code>doc.Delete</code>, <code>para.Set</code>) khi chưa <code>Transaction.Start()</code>.' +
+        '</div>' +
+      '</div>';
+
+    const launchSection =
+      '<div class="guide-card" style="margin-top:20px;">' +
+        '<div class="guide-card-head"><h3>🚀 Lộ trình luyện 4 đề chuẩn form HUCE (50 câu / 50–60 phút)</h3><span class="guide-pill">Bấm để làm ngay</span></div>' +
+        '<p style="margin:0 0 8px;font-size:0.89rem;color:var(--text-muted);">Làm trước 2 đề gốc để đo thực lực → ôn lại mục <strong>Câu hay sai</strong> → chốt phong độ với 2 đề thi thử mới:</p>' +
+        '<div class="guide-quick-launch">' +
+          '<button type="button" class="guide-launch-btn" data-guide-deck="de-thi-that-9312">📝 Đề thật · Mã 9312</button>' +
+          '<button type="button" class="guide-launch-btn" data-guide-deck="de-thi-that-2911">📝 Đề thật · Mã 2911</button>' +
+          '<button type="button" class="guide-launch-btn" data-guide-deck="de-thi-thu-huce-01">⚡ Đề thi thử Form 01</button>' +
+          '<button type="button" class="guide-launch-btn" data-guide-deck="de-thi-thu-huce-02">⚡ Đề thi thử Form 02</button>' +
+        '</div>' +
+      '</div>';
+
+    main.innerHTML =
+      '<section class="guide-hero">' +
+        '<h1>📖 Cẩm nang Kiến thức Trọng tâm — Chuẩn Form HUCE</h1>' +
+        '<p>Tổng hợp tần suất xuất hiện từ 100 câu đề thi thật (Mã đề 9312 &amp; Mã đề 2911). Học chắc phần C# là nắm 7,6 điểm; thuộc 6 tủ Revit API Bài 0–4 là ăn trọn 2,4 điểm còn lại.</p>' +
+        '<div class="guide-ratio-bar" aria-hidden="true"><div class="guide-ratio-cs"></div><div class="guide-ratio-rv"></div></div>' +
+        '<div class="guide-ratio-legend">' +
+          '<span><span class="guide-dot" style="background:#fde047;"></span>Phần I: C# — 38 câu (76%)</span>' +
+          '<span><span class="guide-dot" style="background:#34d399;"></span>Phần II: Revit API Bài 0–4 — 12 câu (24%)</span>' +
+          '<span>⏱️ 50 câu / 50–60 phút</span>' +
+        '</div>' +
+      '</section>' +
+      '<div class="guide-tabs" role="tablist">' +
+        '<button type="button" class="guide-tab' + (activeTab === 'all' ? ' active' : '') + '" data-guide-tab="all">📚 Tất cả</button>' +
+        '<button type="button" class="guide-tab' + (activeTab === 'csharp' ? ' active' : '') + '" data-guide-tab="csharp">💻 Chỉ C# (76%)</button>' +
+        '<button type="button" class="guide-tab' + (activeTab === 'revit' ? ' active' : '') + '" data-guide-tab="revit">🏗️ Chỉ Revit API (24%)</button>' +
+        '<button type="button" class="guide-tab' + (activeTab === 'traps' ? ' active' : '') + '" data-guide-tab="traps">⚠️ Bẫy hay sai</button>' +
+      '</div>' +
+      (showCs ? csharpCards : '') +
+      (showRv ? revitCards : '') +
+      (showTraps ? trapsSection : '') +
+      launchSection;
+
+    main.querySelectorAll('[data-guide-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.guideTab = btn.getAttribute('data-guide-tab');
+        renderGuideView(main);
+      });
+    });
+
+    main.querySelectorAll('[data-guide-deck]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const id = btn.getAttribute('data-guide-deck');
+        const deck = getAllDecks().find(function (d) { return d.id === id; });
+        if (deck) openSetupModal(deck, 'all');
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
