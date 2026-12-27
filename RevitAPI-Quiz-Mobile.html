@@ -1951,6 +1951,66 @@ kbd {
   .mobile-nav .nav-link { white-space: nowrap; flex: 0 0 auto; }
 }
 
+/* Section Switcher & Partitioned Navigator (Phần I: C# / Phần II: Revit API) */
+.quiz-section-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.quiz-sec-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.15s;
+}
+.quiz-sec-btn:hover { border-color: var(--primary); color: var(--text); }
+.quiz-sec-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.quiz-sec-btn.active.revit {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+.quiz-sec-meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+.nav-sec-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--primary);
+  margin: 10px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.nav-sec-label.revit {
+  color: var(--success);
+  margin-top: 14px;
+}
+@media (max-width: 640px) {
+  .quiz-section-bar { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
 </style>
 </head>
 <body>
@@ -23472,7 +23532,7 @@ window.QUIZ_BANKS = [
       count: defaultCount || (deck.questions.length >= 35 ? 35 : 'all'),
       mode: 'instant', // 'instant' | 'submit_all'
       categories: CATEGORY_KEYS.slice(), // all 4 selected by default
-      shuffleQuestions: !deck.id.startsWith('revit-api-tong-hop'),
+      shuffleQuestions: !!deck.isMixed,
       shuffleOptions: true,
       enableTimer: false,
       timerMinutes: 45
@@ -23558,7 +23618,7 @@ window.QUIZ_BANKS = [
               '<span class="setup-group-label">4. Tùy chọn thêm</span>' +
               '<div class="toggle-list">' +
                 '<label class="toggle-row">' +
-                  '<span>🔀 Trộn thứ tự câu hỏi</span>' +
+                  '<span>🔀 Trộn thứ tự câu hỏi (giữ riêng Phần I: C# trước, Phần II: Revit API sau)</span>' +
                   '<input type="checkbox" id="opt-shuffle-q"' + (setup.shuffleQuestions ? ' checked' : '') + ' />' +
                 '</label>' +
                 '<label class="toggle-row">' +
@@ -23663,16 +23723,64 @@ window.QUIZ_BANKS = [
   /* ------------------------------------------------------------------------
      QUIZ SESSION ENGINE
      ------------------------------------------------------------------------ */
+  function isRevitApiQuestion(q) {
+    const t = String(q && q.topic || '').toLowerCase();
+    if (t) {
+      if (t.indexOf('revit') !== -1 || t.indexOf('lý thuyết') !== -1) return true;
+      if (t.indexOf('c#') !== -1) return false;
+    }
+    const id = String(q && q.id || '').toLowerCase();
+    if (id.startsWith('rv-') || id.startsWith('rv_') || id.startsWith('lt-')) return true;
+    return false;
+  }
+
+  function orderByExamParts(list, shouldShuffle) {
+    const csPart = [];
+    const rvPart = [];
+    list.forEach(function (q) {
+      if (isRevitApiQuestion(q)) rvPart.push(q);
+      else csPart.push(q);
+    });
+    const orderedCs = shouldShuffle ? shuffleArray(csPart) : csPart;
+    const orderedRv = shouldShuffle ? shuffleArray(rvPart) : rvPart;
+    return orderedCs.concat(orderedRv);
+  }
+
   function startQuizSession(deck, pool, setup) {
     stopQuizTimer();
-    let selected = setup.shuffleQuestions ? shuffleArray(pool) : pool.slice();
-    const limit = setup.count === 'all' ? selected.length : Math.min(setup.count, selected.length);
+    const limit = setup.count === 'all' ? pool.length : Math.min(setup.count, pool.length);
+    let selected;
+
     if (deck.isMixed && limit === 60 && pool.length === deck.questions.length) {
+      const shuffledAll = setup.shuffleQuestions ? shuffleArray(pool) : pool.slice();
       const groups = [['C# OOP', 19], ['Revit API', 35], ['Lý thuyết', 6]];
-      const exam = groups.flatMap(([topic, count]) => selected.filter(q => q.topic === topic).slice(0, count));
-      if (exam.length === limit) selected = setup.shuffleQuestions ? shuffleArray(exam) : exam;
+      const exam = groups.flatMap(function (g) {
+        return shuffledAll.filter(function (q) { return q.topic === g[0]; }).slice(0, g[1]);
+      });
+      selected = exam.length === limit
+        ? orderByExamParts(exam, setup.shuffleQuestions)
+        : orderByExamParts(shuffledAll.slice(0, limit), false);
+    } else if (limit < pool.length) {
+      const csPool = [];
+      const rvPool = [];
+      pool.forEach(function (q) {
+        if (isRevitApiQuestion(q)) rvPool.push(q);
+        else csPool.push(q);
+      });
+      const csSrc = setup.shuffleQuestions ? shuffleArray(csPool) : csPool;
+      const rvSrc = setup.shuffleQuestions ? shuffleArray(rvPool) : rvPool;
+      let csTake = Math.round(limit * csPool.length / pool.length);
+      if (csPool.length > 0 && csTake === 0) csTake = 1;
+      if (rvPool.length > 0 && csTake >= limit) csTake = limit - 1;
+      csTake = Math.min(csTake, csSrc.length);
+      let rvTake = Math.min(limit - csTake, rvSrc.length);
+      if (csTake + rvTake < limit) {
+        csTake = Math.min(limit - rvTake, csSrc.length);
+      }
+      selected = csSrc.slice(0, csTake).concat(rvSrc.slice(0, rvTake));
+    } else {
+      selected = orderByExamParts(pool, setup.shuffleQuestions);
     }
-    selected = selected.slice(0, limit);
 
     const preparedQuestions = selected.map(function (q) {
       const opts = setup.shuffleOptions ? shuffleArray(q.options) : q.options.slice();
@@ -23991,12 +24099,22 @@ window.QUIZ_BANKS = [
         '</div>';
     }
 
-    // Navigator Grid HTML
-    const navBtnsHtml = quiz.questions.map(function (item, i) {
+    // Partitioned Navigator & Section Bar (Phần I: C# / Phần II: Revit API)
+    const csIndices = [];
+    const rvIndices = [];
+    quiz.questions.forEach(function (item, i) {
+      if (isRevitApiQuestion(item.raw)) rvIndices.push(i);
+      else csIndices.push(i);
+    });
+    const hasBothParts = csIndices.length > 0 && rvIndices.length > 0;
+    const isCurrentRevit = isRevitApiQuestion(q);
+    const isLastCsBeforeRevit = hasBothParts && !isCurrentRevit && idx === csIndices[csIndices.length - 1];
+
+    function buildNavBtn(i) {
+      const item = quiz.questions[i];
       let cls = 'q-nav-btn';
       if (i === idx) cls += ' current';
       if (quiz.flagged[i]) cls += ' flagged';
-
       const ans = quiz.answers[i];
       if (quiz.mode === 'instant' && quiz.locked[i]) {
         cls += isAnswerCorrect(item.raw, ans) ? ' correct' : ' wrong';
@@ -24004,7 +24122,30 @@ window.QUIZ_BANKS = [
         cls += ' answered';
       }
       return '<button type="button" class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
-    }).join('');
+    }
+
+    const csAnswered = csIndices.filter(function (i) { return quiz.answers[i] && quiz.answers[i].length > 0; }).length;
+    const rvAnswered = rvIndices.filter(function (i) { return quiz.answers[i] && quiz.answers[i].length > 0; }).length;
+
+    const sectionBarHtml = hasBothParts
+      ? '<div class="quiz-section-bar">' +
+          '<button type="button" class="quiz-sec-btn' + (!isCurrentRevit ? ' active' : '') + '" data-jump-part="cs">' +
+            '<span>💻 Phần I · Lập trình C#</span>' +
+            '<span class="quiz-sec-meta">' + csAnswered + '/' + csIndices.length + ' câu</span>' +
+          '</button>' +
+          '<button type="button" class="quiz-sec-btn revit' + (isCurrentRevit ? ' active' : '') + '" data-jump-part="rv">' +
+            '<span>🏗️ Phần II · Revit API</span>' +
+            '<span class="quiz-sec-meta">' + rvAnswered + '/' + rvIndices.length + ' câu</span>' +
+          '</button>' +
+        '</div>'
+      : '';
+
+    const navGridBodyHtml = hasBothParts
+      ? '<div class="nav-sec-label"><span>Phần I · C#</span><span>' + csAnswered + '/' + csIndices.length + '</span></div>' +
+        '<div class="q-grid">' + csIndices.map(buildNavBtn).join('') + '</div>' +
+        '<div class="nav-sec-label revit"><span>Phần II · Revit API</span><span>' + rvAnswered + '/' + rvIndices.length + '</span></div>' +
+        '<div class="q-grid">' + rvIndices.map(buildNavBtn).join('') + '</div>'
+      : '<div class="q-grid">' + quiz.questions.map(function (_, i) { return buildNavBtn(i); }).join('') + '</div>';
 
     main.innerHTML =
       '<div class="quiz-topbar">' +
@@ -24025,12 +24166,17 @@ window.QUIZ_BANKS = [
 
       '<div class="progress-track"><div class="progress-fill" style="width:' + progressPct + '%"></div></div>' +
 
+      sectionBarHtml +
+
       '<div class="quiz-layout">' +
         '<!-- Left: Active Question Card -->' +
         '<section class="question-card">' +
           '<div class="question-head">' +
             '<div class="question-num-wrap">' +
               '<span class="q-index-badge">Câu ' + (idx + 1) + ' / ' + total + '</span>' +
+              (hasBothParts
+                ? '<span class="guide-pill' + (isCurrentRevit ? ' rv' : '') + '">' + (isCurrentRevit ? 'Phần II · Revit API' : 'Phần I · C#') + '</span>'
+                : '') +
               '<span class="badge badge-' + q.category + '">' + escapeHtml(q.topic || catInfo.label) + '</span>' +
               '<span class="badge ' + diffInfo.cls + '">' + diffInfo.label + '</span>' +
               (isMulti ? '<span class="badge badge-primary">Chọn nhiều đáp án</span>' : '') +
@@ -24056,7 +24202,9 @@ window.QUIZ_BANKS = [
             '<button type="button" class="btn btn-secondary" id="btn-prev-q"' + (idx === 0 ? ' disabled' : '') + '>← Câu trước</button>' +
             '<span style="font-size:0.8rem;color:var(--text-faint);">Phím tắt: 1-4 chọn • ←/→ chuyển • F gắn cờ</span>' +
             (idx < total - 1
-              ? '<button type="button" class="btn btn-primary" id="btn-next-q">Câu tiếp theo →</button>'
+              ? '<button type="button" class="btn ' + (isLastCsBeforeRevit ? 'btn-success' : 'btn-primary') + '" id="btn-next-q">' +
+                  (isLastCsBeforeRevit ? 'Sang Phần II: Revit API →' : 'Câu tiếp theo →') +
+                '</button>'
               : '<button type="button" class="btn btn-success" id="btn-finish-bottom">' + (quiz.mode === 'instant' ? '🏁 Xem kết quả' : '📤 Nộp bài') + '</button>') +
           '</div>' +
         '</section>' +
@@ -24064,7 +24212,7 @@ window.QUIZ_BANKS = [
         '<!-- Right: Question Navigator -->' +
         '<aside class="nav-panel">' +
           '<h3><span>Bảng câu hỏi</span><span style="color:var(--text-muted);font-size:0.8rem;">' + answeredCount + '/' + total + '</span></h3>' +
-          '<div class="q-grid">' + navBtnsHtml + '</div>' +
+          navGridBodyHtml +
           '<div class="nav-legend">' +
             '<div class="legend-item"><span class="legend-dot" style="background:var(--bg-subtle);border:1px solid var(--border-strong);"></span>Chưa làm</div>' +
             (quiz.mode === 'instant'
@@ -24114,6 +24262,19 @@ window.QUIZ_BANKS = [
     main.querySelectorAll('[data-jump]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         quiz.currentIndex = parseInt(btn.getAttribute('data-jump'), 10);
+        renderQuizView(main);
+      });
+    });
+
+    main.querySelectorAll('[data-jump-part]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const part = btn.getAttribute('data-jump-part');
+        const list = part === 'rv' ? rvIndices : csIndices;
+        if (list.length === 0) return;
+        const firstUnanswered = list.find(function (i) {
+          return !quiz.answers[i] || quiz.answers[i].length === 0;
+        });
+        quiz.currentIndex = firstUnanswered !== undefined ? firstUnanswered : list[0];
         renderQuizView(main);
       });
     });
